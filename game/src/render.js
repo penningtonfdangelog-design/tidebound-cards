@@ -79,14 +79,24 @@ function pierHtml(game, pierIndex) {
   const floaters = game.floaters.filter((f) => f.pier === pierIndex)
     .map((f) => '<div class="floater ' + f.kind + ' at-' + f.side + '">' + f.text + '</div>').join('');
   const winning = mine.total > theirs.total ? 'mine' : theirs.total > mine.total ? 'theirs' : 'even';
+  // Damage preview: the clash loser wounds for half the difference,
+  // so the stakes of every pier read at a glance before END TURN.
+  const diff = mine.total - theirs.total;
+  const wound = Math.ceil(Math.abs(diff) / 2);
+  const preview = diff > 0 ? 'ADMIRAL −' + wound + ' ♥'
+    : diff < 0 ? 'YOU −' + wound + ' ♥' : 'EVEN — NO WOUND';
   return '<section class="pier water-' + water + (game.clashPier === pierIndex ? ' clashing' : '') + '" data-pier="' + pierIndex + '">'
     + '<div class="pier-water"></div>'
     + '<header class="pier-head"><span class="pier-key">' + PIER_KEYS[pierIndex] + '</span>'
     + '<span class="pier-name">' + PIER_NAMES[pierIndex] + '</span></header>'
     + '<div class="water-label">' + waterLabel + '</div>'
     + '<div class="pier-row enemy-row">' + enemyCards + harmony(theirs, 'enemy') + '</div>'
-    + '<div class="vs-bar ' + winning + '"><span class="vs-num enemy-num">' + theirs.total + '</span>'
-    + '<span class="vs-word">⚔ CLASH ⚔</span><span class="vs-num my-num">' + mine.total + '</span></div>'
+    + '<div class="vs-bar ' + winning + '"><span class="vs-side"><small>ADMIRAL</small>'
+    + '<span class="vs-num enemy-num">' + theirs.total + '</span></span>'
+    + '<span class="vs-mid"><span class="vs-word">⚔ CLASH ⚔</span>'
+    + '<span class="wound-preview ' + winning + '">' + preview + '</span></span>'
+    + '<span class="vs-side"><small>YOU</small>'
+    + '<span class="vs-num my-num">' + mine.total + '</span></span></div>'
     + '<div class="pier-row my-row">' + myCards + harmony(mine, 'mine') + '</div>'
     + floaters + '</section>';
 }

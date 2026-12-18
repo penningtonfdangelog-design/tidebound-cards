@@ -46,10 +46,10 @@ button { font-family: inherit; cursor: pointer; }
 .admiral-portrait { background: radial-gradient(circle at 35% 30%, #3d7ea6, #0d3550 70%); color: #ffe9b0; }
 .player-portrait { background: radial-gradient(circle at 35% 30%, #ffb35c, #8a4a12 72%); }
 .fighter-name { font-size: 19px; font-weight: bold; letter-spacing: 1.5px; color: #ffe9b0; text-shadow: 0 2px 6px #000; }
-.intent { font-size: 15px; font-style: italic; color: #aee9f5; margin-top: 3px; max-width: 300px; }
+.intent { font-size: 16.5px; font-weight: bold; font-style: italic; color: #aee9f5; margin-top: 3px; max-width: 300px; }
 .life-box { text-align: center; }
 .life-heart { font-size: 26px; color: #ff5d73; text-shadow: 0 0 12px rgba(255,60,90,.8); line-height: 1; }
-.life-heart span { font-size: 40px; font-weight: bold; color: #fff; margin-left: 4px; text-shadow: 0 2px 8px #000; }
+.life-heart span { font-size: 48px; font-weight: bold; color: #fff; margin-left: 4px; text-shadow: 0 2px 8px #000; }
 .life-bar { width: 104px; height: 10px; border-radius: 6px; margin: 4px auto 2px;
   background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.35); overflow: hidden; }
 .life-fill { height: 100%; background: linear-gradient(90deg, #ff3d5e, #ff8a5c); transition: width .5s; }
@@ -130,7 +130,7 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: 0 3px 0 #9a7414;
 }
 .pier-name { font-size: 24px; font-weight: bold; letter-spacing: 3px; color: #fff3d6; text-shadow: 0 2px 8px #000; }
-.water-label { position: relative; z-index: 2; text-align: center; font-size: 16px; font-weight: bold; letter-spacing: 1px; margin-top: 2px; }
+.water-label { position: relative; z-index: 2; text-align: center; font-size: 19px; background: rgba(3,20,30,.55); margin: 2px 26px 0; padding: 2px 0; border-radius: 999px; font-weight: bold; letter-spacing: 1px; margin-top: 2px; }
 .water-flood .water-label { color: #aef3ff; text-shadow: 0 0 12px rgba(84,224,245,.9); }
 .water-ebb .water-label { color: #ffd9a0; text-shadow: 0 0 12px rgba(255,179,92,.9); }
 .water-calm .water-label { color: #d8e8dd; }
@@ -141,20 +141,20 @@ button { font-family: inherit; cursor: pointer; }
   padding: 26px 20px; background: rgba(0,0,0,.22); text-align: center;
 }
 .vs-bar {
-  position: relative; z-index: 2; margin: 0 14px; height: 46px; border-radius: 12px;
+  position: relative; z-index: 2; margin: 0 14px; height: 58px; border-radius: 12px;
   display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
   background: linear-gradient(180deg, rgba(3,20,30,.92), rgba(3,20,30,.78));
   border: 2px solid rgba(255,201,92,.6);
 }
-.vs-num { font-size: 38px; font-weight: bold; min-width: 58px; text-align: center; }
+.vs-num { font-size: 44px; line-height: 1; font-weight: bold; min-width: 58px; text-align: center; }
 .enemy-num { color: #ff8a7a; }
 .my-num { color: #7df0c8; }
 .vs-bar.mine .my-num { text-shadow: 0 0 16px rgba(80,255,190,.95); transform: scale(1.14); }
 .vs-bar.theirs .enemy-num { text-shadow: 0 0 16px rgba(255,110,90,.95); transform: scale(1.14); }
-.vs-word { font-size: 17px; letter-spacing: 3px; color: #ffe9b0; font-weight: bold; }
+.vs-word { font-size: 16px; letter-spacing: 3px; color: #ffe9b0; font-weight: bold; }
 .harmony-badge {
   position: absolute; z-index: 5; padding: 4px 12px; border-radius: 999px;
-  font-size: 16px; font-weight: bold; letter-spacing: 1px; color: #3a2a04;
+  font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #3a2a04;
   background: linear-gradient(180deg, #ffe98a, #ffc93c);
   box-shadow: 0 0 18px rgba(255,217,77,.95); animation: harmony-pulse 1.6s ease-in-out infinite;
 }
@@ -195,16 +195,16 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: 0 3px 8px rgba(0,0,0,.4);
 }
 .mini .cost-pearl { width: 27px; height: 27px; font-size: 18px; }
-.card-name { flex: 1; font-size: 16px; font-weight: bold; line-height: 1.12; padding-top: 3px; }
-.mini .card-name { font-size: 12.5px; }
+.card-name { flex: 1; font-size: 17.5px; font-weight: bold; line-height: 1.12; padding-top: 3px; }
+.mini .card-name { font-size: 13.5px; }
 .power-shield {
-  width: 38px; height: 42px; flex: none; color: #fff; font-size: 25px; font-weight: bold;
+  width: 42px; height: 46px; flex: none; color: #fff; font-size: 28px; font-weight: bold;
   display: flex; align-items: center; justify-content: center;
   background: linear-gradient(180deg, var(--suit), var(--deep));
   clip-path: polygon(50% 0, 100% 14%, 100% 58%, 50% 100%, 0 58%, 0 14%);
   text-shadow: 0 2px 4px rgba(0,0,0,.6); padding-bottom: 6px;
 }
-.mini .power-shield { width: 30px; height: 34px; font-size: 20px; }
+.mini .power-shield { width: 33px; height: 37px; font-size: 22px; }
 .card-art {
   position: relative; height: 74px; margin-top: 5px; border-radius: 9px; overflow: hidden;
   background:
@@ -228,7 +228,7 @@ button { font-family: inherit; cursor: pointer; }
 .mini .card-text { display: none; }
 .mult-badge {
   position: absolute; z-index: 6; top: 42%; right: -13px;
-  font-size: 24px; font-weight: bold; color: #fff; padding: 3px 11px; border-radius: 999px;
+  font-size: 27px; font-weight: bold; color: #fff; padding: 3px 12px; border-radius: 999px;
   transform: rotate(9deg); box-shadow: 0 5px 14px rgba(0,0,0,.55);
 }
 .mult-badge.up { background: linear-gradient(180deg, #2fd4e8, #0a6d8a); }
@@ -242,9 +242,9 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- log strip + bottom bar ---------- */
 .log-strip {
-  position: relative; z-index: 3; height: 34px; margin: 8px 18px 0;
+  position: relative; z-index: 3; height: 38px; margin: 8px 18px 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: 18px; font-style: italic; color: #fff3d6; text-align: center;
+  font-size: 20px; font-weight: bold; font-style: italic; color: #fff3d6; text-align: center;
   background: linear-gradient(90deg, transparent, rgba(3,20,30,.82) 18%, rgba(3,20,30,.82) 82%, transparent);
   border-radius: 10px; text-shadow: 0 2px 6px #000;
 }
@@ -256,7 +256,7 @@ button { font-family: inherit; cursor: pointer; }
 .player-box { width: 294px; flex: none; gap: 9px; }
 .player-box .portrait { width: 54px; height: 54px; font-size: 27px; }
 .player-box .fighter-name { font-size: 16px; letter-spacing: .5px; white-space: nowrap; }
-.player-box .life-heart span { font-size: 36px; }
+.player-box .life-heart span { font-size: 44px; }
 .player-box .life-bar { width: 74px; }
 .player-box .life-label { font-size: 10px; letter-spacing: 1px; }
 .player-box .deck-count { font-size: 12px; white-space: nowrap; }
@@ -321,7 +321,7 @@ button { font-family: inherit; cursor: pointer; }
 .title-foot { margin-top: 16px; font-size: 15px; color: #bfe3ee; font-style: italic; }
 .title-cards { display: flex; flex-direction: column; align-items: center; gap: 0; }
 .title-cards-label { font-size: 19px; font-weight: bold; letter-spacing: 3px; color: #ffd94d; margin-bottom: 12px; text-shadow: 0 2px 8px #000; }
-.title-cards .card { margin-top: -82px; transform: rotate(-3deg); }
+.title-cards .card { margin-top: -64px; transform: rotate(-3deg); }
 .title-cards .card:nth-of-type(2) { margin-top: 0; transform: rotate(2deg); }
 .title-cards .card:last-of-type { transform: rotate(-1deg); }
 .draft-panel, .rules-panel, .end-panel { text-align: center; padding: 34px 44px; border-radius: 24px;
@@ -348,3 +348,13 @@ button { font-family: inherit; cursor: pointer; }
 .end-stats b { display: block; font-size: 42px; color: #fff; }
 .end-stats span { font-size: 15px; letter-spacing: 1.5px; color: #ffe9b0; text-transform: uppercase; }
 .end-line { font-size: 19px; font-style: italic; margin-bottom: 24px; color: #d8f2fa; }
+
+/* Clash stakes: side labels and the wound preview under CLASH. */
+.vs-side { display: flex; flex-direction: column; align-items: center; min-width: 76px; }
+.vs-side small { font-size: 11px; letter-spacing: 2px; color: #ffd9a0; font-weight: bold; }
+.vs-mid { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.wound-preview { font-size: 17px; font-weight: bold; letter-spacing: 1px; padding: 1px 12px;
+  border-radius: 999px; background: rgba(255,93,115,.22); color: #ffb3c0;
+  border: 1px solid rgba(255,93,115,.65); white-space: nowrap; }
+.wound-preview.mine { background: rgba(80,255,190,.18); color: #9ff5d2; border-color: rgba(80,255,190,.6); }
+.wound-preview.even { background: rgba(255,243,214,.14); color: #fff3d6; border-color: rgba(255,243,214,.45); }

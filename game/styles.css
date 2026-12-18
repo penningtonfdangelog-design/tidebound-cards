@@ -227,7 +227,7 @@ button { font-family: inherit; cursor: pointer; }
 .card-text { text-align: center; font-size: 13.5px; font-style: italic; line-height: 1.22; margin-top: 2px; }
 .mini .card-text { display: none; }
 .mult-badge {
-  position: absolute; z-index: 6; top: 42%; right: -13px;
+  position: absolute; z-index: 6; top: 44%; right: -7px;
   font-size: 27px; font-weight: bold; color: #fff; padding: 3px 12px; border-radius: 999px;
   transform: rotate(9deg); box-shadow: 0 5px 14px rgba(0,0,0,.55);
 }
@@ -321,9 +321,9 @@ button { font-family: inherit; cursor: pointer; }
 .title-foot { margin-top: 16px; font-size: 15px; color: #bfe3ee; font-style: italic; }
 .title-cards { display: flex; flex-direction: column; align-items: center; gap: 0; }
 .title-cards-label { font-size: 19px; font-weight: bold; letter-spacing: 3px; color: #ffd94d; margin-bottom: 12px; text-shadow: 0 2px 8px #000; }
-.title-cards .card { margin-top: -64px; transform: rotate(-3deg); }
-.title-cards .card:nth-of-type(2) { margin-top: 0; transform: rotate(2deg); }
-.title-cards .card:last-of-type { transform: rotate(-1deg); }
+.title-cards .card { margin-top: -34px; transform: rotate(-3deg) scale(.94); }
+.title-cards .card:nth-of-type(2) { margin-top: 0; transform: rotate(2deg) scale(.94); }
+.title-cards .card:last-of-type { transform: rotate(-1deg) scale(.94); }
 .draft-panel, .rules-panel, .end-panel { text-align: center; padding: 34px 44px; border-radius: 24px;
   background: linear-gradient(180deg, rgba(10,58,82,.96), rgba(4,30,44,.97));
   border: 3px solid rgba(255,201,92,.75); box-shadow: 0 30px 70px rgba(0,0,0,.7); }
@@ -358,3 +358,41 @@ button { font-family: inherit; cursor: pointer; }
   border: 1px solid rgba(255,93,115,.65); white-space: nowrap; }
 .wound-preview.mine { background: rgba(80,255,190,.18); color: #9ff5d2; border-color: rgba(80,255,190,.6); }
 .wound-preview.even { background: rgba(255,243,214,.14); color: #fff3d6; border-color: rgba(255,243,214,.45); }
+
+/* ---------- v3: creature art, ability tags, tide forecast, grade ---------- */
+.art-glyph { filter: drop-shadow(0 4px 8px rgba(0,0,0,.55)); }
+.mini .art-glyph { font-size: 33px; }
+.art-suit-mark {
+  position: absolute; top: 3px; right: 7px; font-size: 21px; font-weight: bold;
+  color: rgba(255,255,255,.95); text-shadow: 0 2px 6px rgba(0,0,0,.7);
+}
+.mini .art-suit-mark { font-size: 15px; top: 1px; right: 5px; }
+.ability-tag {
+  position: absolute; left: 5px; bottom: 5px; z-index: 3;
+  font-size: 11.5px; font-weight: bold; letter-spacing: .5px; color: #fff8e2;
+  background: rgba(3,20,30,.78); border: 1.5px solid rgba(255,217,77,.85);
+  border-radius: 999px; padding: 2px 8px; text-shadow: 0 1px 3px #000;
+}
+.mini .ability-tag { display: none; }
+.next-tide {
+  font-size: 13.5px; font-weight: bold; letter-spacing: .5px; color: #ffe9b0;
+  background: rgba(3,20,30,.72); border: 1.5px dashed rgba(255,233,176,.75);
+  border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+}
+.next-tide.next-flood { color: #aef3ff; border-color: rgba(84,224,245,.9); }
+.next-tide.next-ebb { color: #ffd9a0; border-color: rgba(255,179,92,.9); }
+.grade-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 2px 0 10px; }
+.grade-badge {
+  width: 64px; height: 64px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; font-weight: bold; color: #4a2f08;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #ffc93c 65%, #c98a12);
+  border: 3px solid #fff3d6; box-shadow: 0 0 30px rgba(255,201,92,.85), 0 8px 18px rgba(0,0,0,.5);
+}
+.grade-badge.grade-C, .grade-badge.grade-D {
+  background: radial-gradient(circle at 35% 30%, #d8f2fa, #7fb6c9 65%, #3d6b7d); color: #0a3040;
+  box-shadow: 0 0 22px rgba(84,224,245,.6), 0 8px 18px rgba(0,0,0,.5);
+}
+.grade-title { font-size: 24px; font-weight: bold; letter-spacing: 3px; color: #ffe9b0; text-shadow: 0 2px 8px #000; }
+.end-panel { padding-top: 24px; padding-bottom: 26px; }
+.end-title { font-size: 84px; }

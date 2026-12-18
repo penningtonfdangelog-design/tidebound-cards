@@ -1,6 +1,7 @@
 // Tidebound rendering: the whole shore is rebuilt from state each change,
 // so screenshots always show real game state, never a mock-up.
 import { SUITS } from './cards.js';
+import { creatureGlyph, abilityTag, captainGrade } from './art.js';
 import { defOf, effectivePower, pierScore, PIER_NAMES, PIER_KEYS, MAX_LIFE, tideForRound } from './state.js';
 
 function esc(text) {
@@ -27,7 +28,9 @@ export function cardHtml(game, instance, options) {
     + '<div class="card-top"><div class="cost-pearl" title="Pearl cost">' + def.cost + '</div>'
     + '<div class="card-name">' + esc(def.name) + '</div>'
     + '<div class="power-shield" title="Power">' + shownPower + '</div></div>'
-    + '<div class="card-art art-' + def.art + '"><span class="art-glyph">' + suit.glyph + '</span>'
+    + '<div class="card-art art-' + def.art + '"><span class="art-glyph">' + creatureGlyph(def.art) + '</span>'
+    + '<span class="art-suit-mark">' + suit.glyph + '</span>'
+    + (abilityTag(def.ability) ? '<span class="ability-tag">' + abilityTag(def.ability) + '</span>' : '')
     + '<span class="art-ring"></span><span class="art-waves">≈≈≈</span></div>'
     + '<div class="card-suit">' + suit.glyph + ' ' + suit.label + '</div>'
     + '<div class="card-text">' + esc(def.text) + '</div>'
@@ -85,10 +88,13 @@ function pierHtml(game, pierIndex) {
   const wound = Math.ceil(Math.abs(diff) / 2);
   const preview = diff > 0 ? 'ADMIRAL −' + wound + ' ♥'
     : diff < 0 ? 'YOU −' + wound + ' ♥' : 'EVEN — NO WOUND';
+  const nextWater = tideForRound(game.round + 1)[pierIndex];
+  const nextChip = '<span class="next-tide next-' + nextWater + '">next: '
+    + (nextWater === 'flood' ? '🌊 FLOOD' : nextWater === 'ebb' ? '☀ EBB' : 'calm') + '</span>';
   return '<section class="pier water-' + water + (game.clashPier === pierIndex ? ' clashing' : '') + '" data-pier="' + pierIndex + '">'
     + '<div class="pier-water"></div>'
     + '<header class="pier-head"><span class="pier-key">' + PIER_KEYS[pierIndex] + '</span>'
-    + '<span class="pier-name">' + PIER_NAMES[pierIndex] + '</span></header>'
+    + '<span class="pier-name">' + PIER_NAMES[pierIndex] + '</span>' + nextChip + '</header>'
     + '<div class="water-label">' + waterLabel + '</div>'
     + '<div class="pier-row enemy-row">' + enemyCards + harmony(theirs, 'enemy') + '</div>'
     + '<div class="vs-bar ' + winning + '"><span class="vs-side"><small>ADMIRAL</small>'
@@ -147,6 +153,9 @@ function endHtml(game) {
   return '<div class="overlay end-overlay ' + (won ? 'won' : 'lost') + '"><div class="end-panel">'
     + '<div class="end-kicker">' + (won ? '⚓ THE ADMIRAL SINKS ⚓' : '🌊 THE SEA TAKES YOU 🌊') + '</div>'
     + '<h2 class="end-title">' + (won ? 'VICTORY!' : 'DEFEAT') + '</h2>'
+    + '<div class="grade-row"><span class="grade-badge grade-' + captainGrade(game).letter + '">'
+    + captainGrade(game).letter + '</span><span class="grade-title">'
+    + captainGrade(game).title + '</span></div>'
     + '<div class="end-lives"><span>YOU ♥ ' + Math.max(0, game.player.life) + '</span><b>—</b>'
     + '<span>ADMIRAL ♥ ' + Math.max(0, game.admiral.life) + '</span></div>'
     + '<div class="end-stats">'

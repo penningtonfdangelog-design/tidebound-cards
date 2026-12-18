@@ -88,13 +88,10 @@ function pierHtml(game, pierIndex) {
   const wound = Math.ceil(Math.abs(diff) / 2);
   const preview = diff > 0 ? 'ADMIRAL −' + wound + ' ♥'
     : diff < 0 ? 'YOU −' + wound + ' ♥' : 'EVEN — NO WOUND';
-  const nextWater = tideForRound(game.round + 1)[pierIndex];
-  const nextChip = '<span class="next-tide next-' + nextWater + '">next: '
-    + (nextWater === 'flood' ? '🌊 FLOOD' : nextWater === 'ebb' ? '☀ EBB' : 'calm') + '</span>';
   return '<section class="pier water-' + water + (game.clashPier === pierIndex ? ' clashing' : '') + '" data-pier="' + pierIndex + '">'
     + '<div class="pier-water"></div>'
     + '<header class="pier-head"><span class="pier-key">' + PIER_KEYS[pierIndex] + '</span>'
-    + '<span class="pier-name">' + PIER_NAMES[pierIndex] + '</span>' + nextChip + '</header>'
+    + '<span class="pier-name">' + PIER_NAMES[pierIndex] + '</span></header>'
     + '<div class="water-label">' + waterLabel + '</div>'
     + '<div class="pier-row enemy-row">' + enemyCards + harmony(theirs, 'enemy') + '</div>'
     + '<div class="vs-bar ' + winning + '"><span class="vs-side"><small>ADMIRAL</small>'
@@ -209,16 +206,15 @@ export function render(game, root) {
     + cardBackHtml(game.admiral.hand.length)
     + tideGaugeHtml(game)
     + '<div class="top-right"><div class="round-badge">ROUND <b>' + game.round + '</b></div>'
-    + '<div class="deck-count">His deck: ' + game.admiral.deck.length + ' cards</div>'
     + '<div class="top-buttons"><button data-action="rules" title="Rules">? RULES</button>'
-    + '<button data-action="mute" title="Sound on/off">' + (game.muted ? '🔇 MUTED' : '🔊 SOUND') + '</button></div></div>'
++'</div></div>'
     + '</header>'
     + '<main class="board">' + [0, 1, 2].map((pier) => pierHtml(game, pier)).join('') + '</main>'
     + '<div class="log-strip">' + esc(game.log) + '</div>'
     + '<footer class="bottom-bar">'
     + '<div class="player-box"><div class="portrait player-portrait">🧭</div>'
     + '<div><div class="fighter-name">YOU, CAPTAIN</div>' + pearlsHtml(game.player)
-    + '<div class="deck-count">Your deck: ' + game.player.deck.length + ' · discard: ' + game.player.discard.length + '</div></div>'
++'</div>'
     + lifeHtml(game.player.life, 'YOUR LIFE') + '</div>'
     + '<div class="hand">' + hand + '</div>'
     + '<div class="turn-box"><button class="end-turn" data-action="end-turn"'

@@ -185,7 +185,7 @@ button { font-family: inherit; cursor: pointer; }
 .hand .card:hover { transform: translateY(-20px) scale(1.12); z-index: 8; box-shadow: 0 22px 36px rgba(0,0,0,.65), 0 0 26px var(--suit); }
 .hand .card.selected { transform: translateY(-9px) scale(1.06); box-shadow: 0 0 0 4px #fff, 0 0 34px #ffd94d; z-index: 7; }
 .card.unaffordable { filter: saturate(.35) brightness(.72); }
-.card.mini { width: 104px; height: 122px; padding: 5px 6px; border-width: 3px; border-radius: 11px; }
+.card.mini { width: 114px; height: 124px; padding: 5px 6px; border-width: 3px; border-radius: 11px; }
 .card-top { display: flex; align-items: flex-start; gap: 5px; }
 .cost-pearl {
   width: 36px; height: 36px; flex: none; border-radius: 50%;
@@ -215,7 +215,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .mini .card-art { height: 42px; margin-top: 3px; }
 .art-glyph { font-size: 58px; color: rgba(255,255,255,.95); text-shadow: 0 4px 14px rgba(0,0,0,.55); line-height: 1; }
-.mini .art-glyph { font-size: 36px; }
+.mini .art-glyph { font-size: 42px; }
 .art-ring { position: absolute; width: 86px; height: 86px; border-radius: 50%;
   border: 3px dashed rgba(255,255,255,.55); }
 .mini .art-ring { width: 54px; height: 54px; }
@@ -285,7 +285,7 @@ button { font-family: inherit; cursor: pointer; }
   display: flex; align-items: center; justify-content: center;
   background: radial-gradient(900px 560px at 50% 42%, rgba(8,52,74,.82), rgba(2,14,22,.94));
 }
-.title-overlay { background: linear-gradient(180deg, rgba(23,79,107,.9), rgba(3,20,30,.96) 80%); }
+.title-overlay { background: linear-gradient(180deg, rgba(16,60,84,.97), rgba(3,20,30,.99) 80%); }
 .title-panel { display: flex; gap: 34px; align-items: center; padding: 0 54px; }
 .title-left { width: 684px; }
 .title-kicker { font-size: 16px; letter-spacing: 3px; color: #ffd94d; font-weight: bold; }
@@ -396,3 +396,8 @@ button { font-family: inherit; cursor: pointer; }
 .grade-title { font-size: 24px; font-weight: bold; letter-spacing: 3px; color: #ffe9b0; text-shadow: 0 2px 8px #000; }
 .end-panel { padding-top: 24px; padding-bottom: 26px; }
 .end-title { font-size: 84px; }
+
+/* v4 declutter: bigger board cards, calmer chrome */
+.pier-name { font-size: 24px; letter-spacing: 2px; }
+.water-label { font-size: 16px; }
+.log-strip { font-size: 19px; }
